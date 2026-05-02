@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lagos & Lagunas de Imbabura</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+  <!-- Estilos del proyecto -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <div id="sidebar">
+    <div class="sidebar-header">
+      <div class="header-eyebrow">Provincia de Imbabura · Ecuador</div>
+      <h1 class="sidebar-title">Lagos &amp;<br><em>Lagunas</em></h1>
+      <p class="sidebar-sub">Principales cuerpos lacustres · Mapa interactivo</p>
+      <div class="header-pills">
+        <div class="pill"><strong>9</strong> cuerpos de agua</div>
+        <div class="pill"><strong>2.192</strong>–<strong>3.836</strong> msnm</div>
+        <div class="pill">Sierra Norte</div>
+      </div>
+    </div>
+
+    <div id="lake-list">
+      <div class="section-label">Selecciona un cuerpo lacustre</div>
+
+      <div class="lake-item" data-id="san-pablo">
+        <div class="lake-dot"></div>
+        <div class="lake-info">
+          <div class="lake-name">Laguna de San Pablo</div>
+          <div class="lake-meta">Otavalo · Tectónico-glacial</div>
+        </div>
+        <div class="lake-alt">2.660 m</div>
+      </div>
+
+      <div class="lake-item" data-id="cuicocha">
+        <div class="lake-dot"></div>
+        <div class="lake-info">
+          <div class="lake-name">Laguna Cuicocha</div>
+          <div class="lake-meta">Cotacachi · Cratérico</div>
+        </div>
+        <div class="lake-alt">3.070 m</div>
+      </div>
+
+      <div class="lake-item" data-id="yahuarcocha">
+        <div class="lake-dot"></div>
+        <div class="lake-info">
+          <div class="lake-name">Laguna Yahuarcocha</div>
+          <div class="lake-meta">Ibarra · Tectónico</div>
+        </div>
+        <div class="lake-alt">2.192 m</div>
+      </div>
+
+      <div class="lake-item" data-id="puruhanta">
+        <div class="lake-dot"></div>
+        <div class="lake-info">
+          <div class="lake-name">Laguna Puruhanta</div>
+          <div class="lake-meta">Pimampiro · Glacial</div>
+        </div>
+        <div class="lake-alt">2.900 m</div>
+      </div>
+
+      <div class="lake-item" data-id="pinan">
+        <div class="lake-dot"></div>
+        <div class="lake-info">
+          <div class="lake-name">Lagunas de Piñán</div>
+          <div class="lake-meta">Urcuquí · Glacial</div>
+        </div>
+        <div class="lake-alt">3.300 m</div>
+      </div>
+
+      <div class="lake-item" data-id="cubilche">
+        <div class="lake-dot"></div>
+        <div class="lake-info">
+          <div class="lake-name">Laguna Cubilche</div>
+          <div class="lake-meta">Otavalo · Cratérico</div>
+        </div>
+        <div class="lake-alt">3.836 m</div>
+      </div>
+
+      <!-- Complejo Mojanda — siempre expandido -->
+      <div class="mojanda-header" id="mojanda-header">
+        <div class="lake-dot gold"></div>
+        <div class="lake-info">
+          <div class="lake-name">Complejo Mojanda</div>
+          <div class="lake-meta">Otavalo · 3 lagunas glaciares</div>
+        </div>
+        <div class="lake-alt">3.714 m</div>
+      </div>
+      <div class="mojanda-sub open" id="mojanda-sub">
+        <div class="lake-item sub" data-id="caricocha">
+          <div class="lake-dot gold"></div>
+          <div class="lake-info">
+            <div class="lake-name">Caricocha</div>
+            <div class="lake-meta">Laguna grande · 3.714 m</div>
+          </div>
+        </div>
+        <div class="lake-item sub" data-id="huarmicocha">
+          <div class="lake-dot gold"></div>
+          <div class="lake-info">
+            <div class="lake-name">Huarmicocha</div>
+            <div class="lake-meta">Laguna media · 3.720 m</div>
+          </div>
+        </div>
+        <div class="lake-item sub" data-id="yanacocha">
+          <div class="lake-dot gold"></div>
+          <div class="lake-info">
+            <div class="lake-name">Yanacocha</div>
+            <div class="lake-meta">Laguna negra · 3.740 m</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel de detalle -->
+    <div id="detail-panel">
+      <div id="detail-inner">
+        <button id="btn-back-list">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.5 2L3.5 6L7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Lista de lagunas
+        </button>
+        <div>
+          <span class="detail-badge" id="d-badge">Tipo</span>
+          <span class="detail-canton-tag" id="d-canton">Cantón</span>
+        </div>
+        <div class="detail-name" id="d-name">—</div>
+        <div class="detail-stats">
+          <div class="detail-stat">
+            <div class="stat-val" id="d-alt">—</div>
+            <div class="stat-lbl">msnm</div>
+          </div>
+          <div class="detail-stat">
+            <div class="stat-val" id="d-area">—</div>
+            <div class="stat-lbl">ha aprox.</div>
+          </div>
+          <div class="detail-stat">
+            <div class="stat-val" id="d-origin">—</div>
+            <div class="stat-lbl">origen</div>
+          </div>
+        </div>
+        <div class="detail-desc" id="d-desc">—</div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      © OpenStreetMap · CARTO · Datos Geoespaciales Imbabura
+    </div>
+  </div>
+
+  <!-- ═══════════════ MAPA ═══════════════ -->
+  <div id="map-container">
+    <div id="map"></div>
+    <div id="coord-badge">0.0000°N · 78.0000°O</div>
+  </div>
+
+</div>
+
+<!-- Leaflet JS (debe cargarse antes del módulo) -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Lógica principal como módulo ES6 -->
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
